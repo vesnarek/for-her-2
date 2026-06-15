@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+h1{
+    font-size:48px;
+}
+
+#loveBtn{
+    position:absolute;
+    left:50%;
+    top:60%;
+    transform:translate(-50%,-50%);
+    padding:18px 36px;
+    font-size:24px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>НАЖМИ</h1>
+
+<button id="loveBtn">Я тебя люблю ❤️</button>
+
+<script>
+const btn = document.getElementById("loveBtn");
+let escapes = 0;
+const maxEscapes = 5;
+
+function moveButton() {
+
+    if (escapes >= maxEscapes) return;
+
+    escapes++;
+
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+    btn.style.transform = "none";
+}
+
+btn.addEventListener("mouseenter", moveButton);
+
+btn.addEventListener("touchstart", function(e){
+    if (escapes < maxEscapes){
+        e.preventDefault();
+        moveButton();
+    }
+});
+
+btn.addEventListener("click", function(){
+
+    if (escapes < maxEscapes) return;
+
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:48px;
+            text-align:center;
+            padding:20px;
+        ">
+            Я тебя тоже люблю, Лисёнок ❤️
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
